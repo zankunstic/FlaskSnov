@@ -66,16 +66,19 @@ import random as r
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
-
+zgodovina=[]
 @app.route("/", methods=["GET", "POST"])
 def racunalo():
+    
     if request.method == "POST":
+
         urnapostavka = float(request.form["vnos1"])
         ure = float(request.form["vnos2"])
 
         izracun = urnapostavka * ure
+        zgodovina.append({"postavka":urnapostavka,"ure":ure,"placilo":izracun})
 
-        return render_template("index.html", vnos1=urnapostavka, vnos2=ure, iz=izracun)
+        return render_template("index.html", vnos1=urnapostavka, vnos2=ure, iz=izracun,zgodovina=zgodovina)
 
     return render_template("index.html", vnos1="", vnos2="", iz="")
 

@@ -17,5 +17,14 @@
     </form>
   
     {{vnos2}}h je z urno postavko {{vnos1}}€/h : {{iz}}€
+
+
+     {% for racun in zgodovina %}
+        <p>
+            {{ racun.postavka }} €/h ×
+            {{ racun.ure }} h =
+            {{ racun.placilo }} €
+        </p>
+    {% endfor %}
 </body>
 </html>
