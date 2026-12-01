@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
    
-    <title>ljubeznski kalkulator </title>
+    <title>izračun plače </title>
 </head>
 <body>
-    <form action="/ljubezn" method="post">
-        ime 1:
-        <input type="text" name="ime1">
-        ime 2:
-        <input type="text" name="ime2">
+    <form action="/" method="post">
+        Vnesi urno postavko:
+        <input type="text" name="vnos1">
+        vnesi št. upravljenih ur:
+        <input type="text" name="vnos2">
 
         <br>
 
         <button type="submit">izračunaj </button>
     </form>
-
-    {{ime1}} + {{ime2}}= {{p}}    {{iz}}
+  
+    {{vnos2}}h je z urno postavko {{vnos1}}€/h : {{iz}}€
 </body>
 </html>
