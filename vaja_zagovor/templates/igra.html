@@ -6,7 +6,12 @@
 </head>
 <body>
     <h1>{{ igra.ime }}</h1>
-
+    {% if igra.slika %}
+        <img src="{{ igra.slika }}" width="400">
+    {% else %}
+        <p>Slika igre ni bila najdena.</p>
+    {% endif %}
+    
     <p>Število odigranih ur: {{ igra.ure }}</p>
     <p>Ocena igre: {{ igra.ocena }}/10</p>
 

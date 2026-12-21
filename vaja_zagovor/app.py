@@ -2,8 +2,10 @@ from flask import Flask, render_template, request, redirect
 import json
 import os
 
-app = Flask(__name__)
 
+
+app = Flask(__name__)
+RAWG_API_KEY = "de07052b9ede446ba49e6f0ac0268743"
 # Tukaj so shranjene igre.
 datoteka = "igre.json"
 
@@ -15,10 +17,21 @@ def nalozi_igre():
     return []
 
 
-def shrani_igre():
-    with open(datoteka, "w", encoding="utf-8") as f:
-        json.dump(igre, f, ensure_ascii=False, indent=4)
+def poisci_slika(ime):
+    url = "https://api.rawg.io/api/games"
 
+    parametri = {
+        "key": RAWG_API_KEY,
+        "search": ime
+    }
+
+    odgovor = request.get(url, params=parametri)
+    podatki = odgovor.json()
+
+    if podatki["results"]:
+        return podatki["results"][0]["background_image"]
+
+    return ""
 
 igre = nalozi_igre()
 
@@ -30,12 +43,16 @@ def index():
         ure = request.form["ure"]
         ocena = request.form["ocena"]
 
-        nova_igra = {
-            "ime": ime,
-            "ure": ure,
-            "ocena": ocena
-        }
+        slika = poisci_slika(ime)
 
+        nova_igra = {
+                "ime": ime,
+                "ure": ure,
+                "ocena": ocena,
+                "slika": slika
+                }
+
+        
         igre.append(nova_igra)
         shrani_igre()
 
