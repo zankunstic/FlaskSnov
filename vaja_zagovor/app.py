@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect
 import json
 import os
-
+import requests
 
 
 app = Flask(__name__)
@@ -16,6 +16,11 @@ def nalozi_igre():
             return json.load(f)
     return []
 
+def shrani_igre():
+    with open(datoteka, "w", encoding="utf-8") as f:
+        json.dump(igre, f, ensure_ascii=False, indent=4)
+
+
 
 def poisci_slika(ime):
     url = "https://api.rawg.io/api/games"
@@ -25,7 +30,7 @@ def poisci_slika(ime):
         "search": ime
     }
 
-    odgovor = request.get(url, params=parametri)
+    odgovor = requests.get(url, params=parametri)
     podatki = odgovor.json()
 
     if podatki["results"]:
