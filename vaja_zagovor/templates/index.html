@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>Moje igre</title>
+</head>
+<body>
+    <h1>Moje igre</h1>
+    <p>Na tej strani lahko shranjuješ igre, ki si jih igral.</p>
+
+    <h2>Dodaj novo igro</h2>
+
+    <form method="POST">
+        <p>
+            Ime igre:<br>
+            <input type="text" name="ime" required>
+        </p>
+
+        <p>
+            Število odigranih ur:<br>
+            <input type="number" name="ure" min="0" required>
+        </p>
+
+        <p>
+            Ocena igre (1–10):<br>
+            <input type="number" name="ocena" min="1" max="10" required>
+        </p>
+
+        <button type="submit">Dodaj igro</button>
+    </form>
+
+    <h2>Seznam iger</h2>
+
+    {% if igre %}
+        <ul>
+        {% for igra in igre %}
+            <li>
+                <a href="/igra/{{ loop.index0 }}">{{ igra.ime }}</a>
+                - {{ igra.ure }} ur
+                - Ocena: {{ igra.ocena }}/10
+                <a href="/izbrisi/{{ loop.index0 }}">Izbriši</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Še nimaš dodanih iger.</p>
+    {% endif %}
+</body>
+</html>

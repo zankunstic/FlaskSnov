@@ -69,7 +69,7 @@ app = Flask(__name__)
 zgodovina=[]
 @app.route("/", methods=["GET", "POST"])
 def racunalo():
-    
+
     if request.method == "POST":
 
         urnapostavka = float(request.form["vnos1"])
